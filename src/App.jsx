@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import Listening from './Listening.jsx'
+import Writing from './Writing.jsx'
 import seed from './data/cards.json'
 
 const EMPTY = { word: '', meaning: '', example: '', translation: '' }
@@ -38,7 +40,7 @@ export default function App() {
       if (r.status === 401) localStorage.removeItem('pin')
       if (!r.ok) throw new Error(d.error)
       localStorage.setItem('pin', pin)
-      setCards(next); setSha(d.sha); setStatus('Card berhasil tersimpan.')
+      setCards(next); setSha(d.sha); setStatus('Tersimpan ke cards.json')
       return true
     } catch (e) {
       setStatus(`Gagal menyimpan: ${e.message}`)
@@ -89,16 +91,18 @@ export default function App() {
       <header>
         <h1>Flashcard Inggris</h1>
         <nav>
-          {['belajar', 'kelola'].map((t) => (
+          {['belajar', 'listening', 'writing', 'kelola'].map((t) => (
             <button key={t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>
-              {t === 'belajar' ? 'Belajar' : 'Kelola kartu'}
+              {{ belajar: 'Belajar', listening: 'Listening', writing: 'Writing', kelola: 'Kelola kartu' }[t]}
             </button>
           ))}
         </nav>
       </header>
       <p role="status">{status}</p>
 
-      {tab === 'belajar' ? (card ? (
+      {tab === 'listening' && <Listening cards={cards} />}
+      <div hidden={tab !== 'writing'}><Writing cards={cards} /></div>
+      {(tab === 'belajar' || tab === 'kelola') && (tab === 'belajar' ? (card ? (
         <section>
           <button className="card" onClick={() => setFlipped(!flipped)}>
             {flipped ? (
@@ -145,7 +149,7 @@ export default function App() {
             ))}
           </ul>
         </section>
-      )}
+      ))}
     </main>
   )
 }
