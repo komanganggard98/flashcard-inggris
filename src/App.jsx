@@ -38,7 +38,7 @@ export default function App() {
       if (r.status === 401) localStorage.removeItem('pin')
       if (!r.ok) throw new Error(d.error)
       localStorage.setItem('pin', pin)
-      setCards(next); setSha(d.sha); setStatus('Tersimpan ke cards.json')
+      setCards(next); setSha(d.sha); setStatus('Card berhasil tersimpan.')
       return true
     } catch (e) {
       setStatus(`Gagal menyimpan: ${e.message}`)
