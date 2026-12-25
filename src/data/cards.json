@@ -1,5 +1,12 @@
 [
   {
+    "word": "overwhelmed",
+    "meaning": "kewalahan",
+    "example": "I felt overwhelmed by the number of applications I had to sent",
+    "translation": "Saya kewalahan dengan jumlah lamaran yang harus saya kirim",
+    "id": "b63622ff-e94c-4d0d-8279-2c67dcdd2d5e"
+  },
+  {
     "word": "figure out",
     "meaning": "mencari tahu, memecahkan",
     "example": "It took me an hour to figure out why the API was failing.",
