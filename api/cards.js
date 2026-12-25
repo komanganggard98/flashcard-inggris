@@ -3,13 +3,13 @@ const url = `https://api.github.com/repos/${GITHUB_REPO}/contents/src/data/cards
 const headers = { Authorization: `Bearer ${GITHUB_TOKEN}`, Accept: 'application/vnd.github+json' }
 const valid = (d) => Array.isArray(d) && d.every((c) => c && ['id', 'word', 'meaning', 'example', 'translation'].every((k) => typeof c[k] === 'string'))
 
-console.log({
-  token: Boolean(process.env.GITHUB_TOKEN),
-  repo: process.env.GITHUB_REPO,
-  branch: process.env.GITHUB_BRANCH,
-  pin: Boolean(process.env.EDIT_PIN),
-})
 export default async function handler(req, res) {
+  console.log({
+    token: Boolean(process.env.GITHUB_TOKEN),
+    repo: process.env.GITHUB_REPO,
+    branch: process.env.GITHUB_BRANCH,
+    pin: Boolean(process.env.EDIT_PIN),
+  })
   res.setHeader('Cache-Control', 'no-store')
   try {
     if (req.method === 'GET') {
