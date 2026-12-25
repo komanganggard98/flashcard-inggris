@@ -1,5 +1,54 @@
 [
   {
+    "word": "implement",
+    "meaning": "menerapkan, mengimplentasikan",
+    "example": "We implemented a new payment system last year.",
+    "translation": "Tahun lalu kami menerapkan sistem pembayaran baru.",
+    "id": "1414b312-a7c0-4cc4-b885-bed178bc0952"
+  },
+  {
+    "word": "emphasize",
+    "meaning": "menekankan",
+    "example": "In the interview, emphasize your problem solving skills.",
+    "translation": "Ketika wawancara, tekankan kemampuan memecahkan masalahmu.",
+    "id": "f4ddf056-ab68-47d3-95da-b30509492f0e"
+  },
+  {
+    "word": "gradually",
+    "meaning": "secara bertahap",
+    "example": "My English has gradually improved over the past few months.",
+    "translation": "",
+    "id": "8eea1d8e-b4de-488f-86e1-fadc8df9ceea"
+  },
+  {
+    "word": "get used to",
+    "meaning": "menjadi terbiasa dengan",
+    "example": "It took me a while to get used to working remotely",
+    "translation": "Saya butuh waktu untuk terbiasa bekerja secara remot.",
+    "id": "d51af46b-deb1-4971-ae48-c4b043dda3e5"
+  },
+  {
+    "word": "keep up with",
+    "meaning": "mengikuti perkembangan, menyamai",
+    "example": "It's hard to keep up with new technology in web development.",
+    "translation": "Susah untuk mengikuti perkembangan teknologi baru di dunia web development.",
+    "id": "d6e23f55-127b-4d58-b680-d3244e4081ff"
+  },
+  {
+    "word": "come up with",
+    "meaning": "mencetuskan ide",
+    "example": "She came up with a creative solution to the performance issue.",
+    "translation": "Dia datang dengan kreatif solusi untuk masalah performa itu.",
+    "id": "31a76831-1fc3-4740-a38c-f9d78d20709c"
+  },
+  {
+    "word": "turn down",
+    "meaning": "menolak tawaran",
+    "example": "He turned down the offer because the salary was to low.",
+    "translation": "Dia menolak tawaran itu karena gajinya terlalu rendah.",
+    "id": "0227fcaf-dfec-4406-a0cc-85e4bea0ac57"
+  },
+  {
     "word": "struggle",
     "meaning": "mengalami kesulitan, berjuang",
     "example": "I struggled to explain my project in English at first.",
