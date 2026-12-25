@@ -1,5 +1,12 @@
 [
   {
+    "word": "resilient",
+    "meaning": "tangguh",
+    "example": "Hunting job is tough, so you have to stay resilient.",
+    "translation": "Mencari pekerjaan itu berat, jadi kamu harus tetap tangguh.",
+    "id": "fc236d73-f434-4f4d-b7dc-0f051292aed9"
+  },
+  {
     "word": "feasible",
     "meaning": "layak, memungkinkan untuk dilakukan",
     "example": "Is it feasible to finish this feature int two weeks?",
