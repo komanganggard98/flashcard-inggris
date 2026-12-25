@@ -1,56 +1,69 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import seed from './data/cards.json'
 
-const KEY = 'flashcards-v1'
 const EMPTY = { word: '', meaning: '', example: '', translation: '' }
 const LABELS = { word: 'Kata / frasa', meaning: 'Arti', example: 'Contoh kalimat', translation: 'Terjemahan contoh' }
 const valid = (d) => Array.isArray(d) && d.every((c) => c && c.id && Object.keys(EMPTY).every((k) => typeof c[k] === 'string'))
 
-function load() {
-  try {
-    const d = JSON.parse(localStorage.getItem(KEY))
-    if (valid(d)) return d
-  } catch {}
-  return seed
-}
-
 export default function App() {
-  const [cards, setCards] = useState(load)
+  const [cards, setCards] = useState(seed)
+  const [sha, setSha] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const [status, setStatus] = useState('Memuat data…')
   const [tab, setTab] = useState('belajar')
   const [index, setIndex] = useState(0)
   const [flipped, setFlipped] = useState(false)
   const [form, setForm] = useState(EMPTY)
   const [query, setQuery] = useState('')
 
-  const save = (next) => {
-    setCards(next)
-    try { localStorage.setItem(KEY, JSON.stringify(next)) }
-    catch { alert('Gagal menyimpan di browser ini. Segera ekspor datamu.') }
+  useEffect(() => {
+    fetch('/api/cards')
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d) => { setCards(d.cards); setSha(d.sha); setStatus('') })
+      .catch(() => setStatus('Gagal memuat dari GitHub. Kartu hanya bisa dibaca.'))
+  }, [])
+
+  const save = async (next) => {
+    if (!sha || busy) return false
+    const pin = localStorage.getItem('pin') || prompt('Masukkan PIN edit')
+    if (!pin) return false
+    setBusy(true); setStatus('Menyimpan…')
+    try {
+      const r = await fetch('/api/cards', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'x-pin': pin },
+        body: JSON.stringify({ cards: next, sha }),
+      })
+      const d = await r.json()
+      if (r.status === 401) localStorage.removeItem('pin')
+      if (!r.ok) throw new Error(d.error)
+      localStorage.setItem('pin', pin)
+      setCards(next); setSha(d.sha); setStatus('Tersimpan ke cards.json')
+      return true
+    } catch (e) {
+      setStatus(`Gagal menyimpan: ${e.message}`)
+      return false
+    } finally {
+      setBusy(false)
+    }
   }
   const i = Math.min(index, Math.max(cards.length - 1, 0))
   const card = cards[i]
   const go = (step) => { setIndex((i + step + cards.length) % cards.length); setFlipped(false) }
-  const shuffle = () => {
-    const a = [...cards]
-    for (let n = a.length - 1; n > 0; n--) {
-      const r = Math.floor(Math.random() * (n + 1))
-      ;[a[n], a[r]] = [a[r], a[n]]
-    }
-    save(a); setIndex(0); setFlipped(false)
-  }
-  const submit = (e) => {
+  const shuffle = () => { setIndex(Math.floor(Math.random() * cards.length)); setFlipped(false) }
+  const submit = async (e) => {
     e.preventDefault()
     const clean = Object.fromEntries(Object.keys(EMPTY).map((k) => [k, form[k].trim()]))
     if (!clean.word || !clean.meaning) return
-    save(form.id
+    const ok = await save(form.id
       ? cards.map((c) => (c.id === form.id ? { ...clean, id: form.id } : c))
       : [{ ...clean, id: crypto.randomUUID() }, ...cards])
-    setForm(EMPTY)
+    if (ok) setForm(EMPTY)
   }
-  const remove = (c) => {
+  const remove = async (c) => {
     if (!confirm(`Hapus "${c.word}"?`)) return
-    save(cards.filter((x) => x.id !== c.id))
-    if (form.id === c.id) setForm(EMPTY)
+    const ok = await save(cards.filter((x) => x.id !== c.id))
+    if (ok && form.id === c.id) setForm(EMPTY)
   }
   const exportData = () => {
     const a = document.createElement('a')
@@ -66,7 +79,7 @@ export default function App() {
     try {
       const d = JSON.parse(await file.text())
       if (!valid(d)) throw new Error()
-      if (confirm(`Ganti semua kartu dengan ${d.length} kartu dari file ini?`)) { save(d); setIndex(0); setForm(EMPTY) }
+      if (confirm(`Ganti semua kartu dengan ${d.length} kartu dari file ini?`)) { if (await save(d)) { setIndex(0); setForm(EMPTY) } }
     } catch { alert('File tidak valid. Pilih file cards.json hasil ekspor.') }
   }
   const q = query.toLowerCase()
@@ -83,6 +96,7 @@ export default function App() {
           ))}
         </nav>
       </header>
+      <p role="status">{status}</p>
 
       {tab === 'belajar' ? (card ? (
         <section>
@@ -98,7 +112,7 @@ export default function App() {
             <span>{i + 1} / {cards.length}</span>
             <button onClick={() => go(1)}>Berikutnya</button>
           </div>
-          <button onClick={shuffle}>Acak urutan</button>
+          <button onClick={shuffle}>Kartu acak</button>
         </section>
       ) : <p>Belum ada kartu. Tambahkan di “Kelola kartu”.</p>) : (
         <section>
@@ -110,7 +124,7 @@ export default function App() {
               </label>
             ))}
             <div className="row">
-              <button className="active">{form.id ? 'Simpan perubahan' : 'Tambah kartu'}</button>
+              <button className="active" disabled={!sha || busy}>{form.id ? 'Simpan perubahan' : 'Tambah kartu'}</button>
               {form.id && <button type="button" onClick={() => setForm(EMPTY)}>Batal</button>}
             </div>
           </form>
@@ -125,7 +139,7 @@ export default function App() {
                 <div><b>{c.word}</b><br />{c.meaning}</div>
                 <div className="row">
                   <button onClick={() => { setForm(c); scrollTo(0, 0) }}>Edit</button>
-                  <button onClick={() => remove(c)}>Hapus</button>
+                  <button disabled={!sha || busy} onClick={() => remove(c)}>Hapus</button>
                 </div>
               </li>
             ))}
