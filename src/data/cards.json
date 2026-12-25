@@ -1,5 +1,40 @@
 [
   {
+    "word": "come across",
+    "meaning": "menemukan secara tidak sengaja",
+    "example": "I came across this job posting on LinkedIn yesterday",
+    "translation": "Saya tidak sengaja menemukan lowongan kerja ini di LinkedIn kemaren.",
+    "id": "14ee55c8-8000-41e8-af1c-19d092a30fef"
+  },
+  {
+    "word": "outweigh",
+    "meaning": "lebih besar nilainya daripada",
+    "example": "The benefits of learning English outweigh the effort it takes.",
+    "translation": "Keuntungan belajar bahasa Inggris lebih besar daripada usaha yang dibutuhkan.",
+    "id": "8c21a722-ce25-4107-bcdb-25c9ec2e90b0"
+  },
+  {
+    "word": "follow up",
+    "meaning": "menindaklanjuti",
+    "example": "I will follow up with recruiter next week.",
+    "translation": "Saya akan menindaklanjuti ke rekruter minggu depan.",
+    "id": "e269987a-fb31-45aa-b0a3-92fd486d31d8"
+  },
+  {
+    "word": "acknowledge",
+    "meaning": "mengakui, menyadari",
+    "example": "He acknowledge that he made a mistake in the report.",
+    "translation": "Dia mengakui bahwa dia membuat kesalahan di laporan itu.",
+    "id": "1ada2c27-b9cb-4e45-b065-2f42fe746a41"
+  },
+  {
+    "word": "ongoing",
+    "meaning": "sedang berlangsung",
+    "example": "We have ongoing project with a client in Singapore",
+    "translation": "Kami memiliki projek yang sedang berjalan dengan klien di Singapur.",
+    "id": "4cb8300f-18f6-448f-89ee-51e8badaff22"
+  },
+  {
     "word": "implement",
     "meaning": "menerapkan, mengimplentasikan",
     "example": "We implemented a new payment system last year.",
