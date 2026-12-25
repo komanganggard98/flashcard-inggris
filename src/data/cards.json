@@ -1,5 +1,12 @@
 [
   {
+    "word": "pursur",
+    "meaning": "mengejar, menekuni",
+    "example": "She decided to pursue a career in data science.",
+    "translation": "Dia memutuhkan menekuni karir di data science.",
+    "id": "9ac0bb3b-62dd-4243-abf5-320e98bfda50"
+  },
+  {
     "word": "overlook",
     "meaning": "terlewat, tidak memperhatikan",
     "example": "I overlooked a small error in a code, and it caused a bug in production.",
