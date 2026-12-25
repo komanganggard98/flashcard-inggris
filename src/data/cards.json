@@ -1,5 +1,12 @@
 [
   {
+    "word": "figure out",
+    "meaning": "mencari tahu, memecahkan",
+    "example": "It took me an hour to figure out why the API was failing.",
+    "translation": "Saya butuh satu jam untuk mencari tahu kenapa APInya gagal.",
+    "id": "6ac3303b-af7d-40b0-bceb-8b14a96be0dc"
+  },
+  {
     "word": "straightforward",
     "meaning": "mudah dipahami, tidak ribet",
     "example": "The setup was straightforward, so I finished it in ten minutes.",
