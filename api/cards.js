@@ -1,15 +1,14 @@
-const { GITHUB_TOKEN, GITHUB_REPO, GITHUB_BRANCH = 'main', EDIT_PIN } = process.env
-const url = `https://api.github.com/repos/${GITHUB_REPO}/contents/src/data/cards.json`
+const { GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_BRANCH = 'main', EDIT_PIN } = process.env
+const url = `https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/src/data/cards.json`
 const headers = { Authorization: `Bearer ${GITHUB_TOKEN}`, Accept: 'application/vnd.github+json' }
 const valid = (d) => Array.isArray(d) && d.every((c) => c && ['id', 'word', 'meaning', 'example', 'translation'].every((k) => typeof c[k] === 'string'))
 
 export default async function handler(req, res) {
-  throw new Error(`GitHub ${JSON.stringify({ token: Boolean(process.env.GITHUB_TOKEN), repo: process.env.GITHUB_REPO, branch: process.env.GITHUB_BRANCH, pin: Boolean(process.env.EDIT_PIN) })}`)
   res.setHeader('Cache-Control', 'no-store')
   try {
     if (req.method === 'GET') {
       const r = await fetch(`${url}?ref=${GITHUB_BRANCH}`, { headers, cache: 'no-store' })
-      if (!r.ok) throw new Error(`GitHub ${r.status} ${GITHUB_REPO}`)
+      if (!r.ok) throw new Error(`GitHub ${r.status} ${GITHUB_REPOSITORY}`)
       const file = await r.json()
       return res.json({ cards: JSON.parse(Buffer.from(file.content, 'base64').toString('utf8')), sha: file.sha })
     }
@@ -28,7 +27,7 @@ export default async function handler(req, res) {
         }),
       })
       if (r.status === 409) return res.status(409).json({ error: 'Data sudah berubah di tempat lain. Muat ulang halaman.' })
-      if (!r.ok) throw new Error(`GitHub ${r.status} ${GITHUB_REPO}`)
+      if (!r.ok) throw new Error(`GitHub ${r.status} ${GITHUB_REPOSITORY}`)
       return res.json({ sha: (await r.json()).content.sha })
     }
     return res.status(405).end()
