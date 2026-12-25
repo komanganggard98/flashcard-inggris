@@ -8,7 +8,7 @@ export default async function handler(req, res) {
   try {
     if (req.method === 'GET') {
       const r = await fetch(`${url}?ref=${GITHUB_BRANCH}`, { headers, cache: 'no-store' })
-      if (!r.ok) throw new Error(`GitHub ${r.status}`)
+      if (!r.ok) throw new Error(`GitHub ${r.status} ${GITHUB_REPO}`)
       const file = await r.json()
       return res.json({ cards: JSON.parse(Buffer.from(file.content, 'base64').toString('utf8')), sha: file.sha })
     }
@@ -27,7 +27,7 @@ export default async function handler(req, res) {
         }),
       })
       if (r.status === 409) return res.status(409).json({ error: 'Data sudah berubah di tempat lain. Muat ulang halaman.' })
-      if (!r.ok) throw new Error(`GitHub ${r.status}`)
+      if (!r.ok) throw new Error(`GitHub ${r.status} ${GITHUB_REPO}`)
       return res.json({ sha: (await r.json()).content.sha })
     }
     return res.status(405).end()
