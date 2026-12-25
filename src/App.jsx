@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import Listening from './Listening.jsx'
 import Writing from './Writing.jsx'
+import BulkAdd from './BulkAdd.jsx'
 import seed from './data/cards.json'
 
 const EMPTY = { word: '', meaning: '', example: '', translation: '' }
@@ -132,6 +133,7 @@ export default function App() {
               {form.id && <button type="button" onClick={() => setForm(EMPTY)}>Batal</button>}
             </div>
           </form>
+          <BulkAdd cards={cards} save={save} disabled={!sha || busy} />
           <div className="row">
             <button onClick={exportData}>Ekspor JSON</button>
             <label className="file">Impor JSON<input type="file" accept=".json" onChange={importData} /></label>
