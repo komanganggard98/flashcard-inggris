@@ -1,10 +1,65 @@
 [
-  {"id":"1","word":"eventually","meaning":"pada akhirnya","example":"We eventually found the bug.","translation":"Kami pada akhirnya menemukan bug itu."},
-  {"id":"2","word":"figure out","meaning":"mencari tahu, memahami","example":"I need to figure out why it failed.","translation":"Saya perlu mencari tahu kenapa itu gagal."},
-  {"id":"3","word":"actually","meaning":"sebenarnya","example":"I actually prefer working at night.","translation":"Saya sebenarnya lebih suka bekerja di malam hari."},
-  {"id":"4","word":"reliable","meaning":"dapat diandalkan","example":"She is a very reliable teammate.","translation":"Dia rekan tim yang sangat bisa diandalkan."},
-  {"id":"5","word":"look forward to","meaning":"menantikan","example":"I look forward to hearing from you.","translation":"Saya menantikan kabar dari Anda."},
-  {"id":"6","word":"deal with","meaning":"menangani","example":"How do you deal with tight deadlines?","translation":"Bagaimana Anda menangani tenggat yang ketat?"},
-  {"id":"7","word":"improve","meaning":"meningkatkan","example":"I want to improve my speaking.","translation":"Saya ingin meningkatkan kemampuan berbicara saya."},
-  {"id":"8","word":"although","meaning":"meskipun","example":"Although I was tired, I kept going.","translation":"Meskipun lelah, saya tetap lanjut."}
+  {
+    "word": "setback",
+    "meaning": "kemunduruan, hambatan",
+    "example": "Losing that client was  a setback, but we learned a lot from it.",
+    "translation": "Kehilangan klien itu adalah kemunduran, tapi kami belajar banyak darinya.",
+    "id": "e731184d-0b48-4461-a7ad-8cc173eb4e07"
+  },
+  {
+    "id": "1",
+    "word": "eventually",
+    "meaning": "pada akhirnya",
+    "example": "We eventually found the bug.",
+    "translation": "Kami pada akhirnya menemukan bug itu."
+  },
+  {
+    "id": "2",
+    "word": "figure out",
+    "meaning": "mencari tahu, memahami",
+    "example": "I need to figure out why it failed.",
+    "translation": "Saya perlu mencari tahu kenapa itu gagal."
+  },
+  {
+    "id": "3",
+    "word": "actually",
+    "meaning": "sebenarnya",
+    "example": "I actually prefer working at night.",
+    "translation": "Saya sebenarnya lebih suka bekerja di malam hari."
+  },
+  {
+    "id": "4",
+    "word": "reliable",
+    "meaning": "dapat diandalkan",
+    "example": "She is a very reliable teammate.",
+    "translation": "Dia rekan tim yang sangat bisa diandalkan."
+  },
+  {
+    "id": "5",
+    "word": "look forward to",
+    "meaning": "menantikan",
+    "example": "I look forward to hearing from you.",
+    "translation": "Saya menantikan kabar dari Anda."
+  },
+  {
+    "id": "6",
+    "word": "deal with",
+    "meaning": "menangani",
+    "example": "How do you deal with tight deadlines?",
+    "translation": "Bagaimana Anda menangani tenggat yang ketat?"
+  },
+  {
+    "id": "7",
+    "word": "improve",
+    "meaning": "meningkatkan",
+    "example": "I want to improve my speaking.",
+    "translation": "Saya ingin meningkatkan kemampuan berbicara saya."
+  },
+  {
+    "id": "8",
+    "word": "although",
+    "meaning": "meskipun",
+    "example": "Although I was tired, I kept going.",
+    "translation": "Meskipun lelah, saya tetap lanjut."
+  }
 ]
