@@ -1,5 +1,40 @@
 [
   {
+    "word": "consistent",
+    "meaning": "konsisten",
+    "example": "Consistent practice is the key to speaking fluently",
+    "translation": "Konsisten latihan adalah kunci untuk bicara dengan lancar",
+    "id": "8078ad9b-3d35-4cee-bb39-4b5f3ad256ad"
+  },
+  {
+    "word": "run into",
+    "meaning": "mengalami masalah, tidak sengaja bertemu",
+    "example": "We ran into a problem during development",
+    "translation": "Kami mengalami masalah saat proses development",
+    "id": "75591dd8-1ada-4dcf-9267-c9a8a51d7322"
+  },
+  {
+    "word": "carry out",
+    "meaning": "melaksankan, menjalankan",
+    "example": "We carried out a survey among our users last month",
+    "translation": "Kami melakukan survei terhadap pengguna kami bulan lalu",
+    "id": "dda33bfa-690d-412c-8eb1-6be43c229c52"
+  },
+  {
+    "word": "drawback",
+    "meaning": "kekurangan, sisi negatif",
+    "example": "The main drawback of this approach is the cost",
+    "translation": "Kekurangan utama dari pendakatan ini adalah biayanya",
+    "id": "815dd345-f482-4dbe-95c6-40f239614b84"
+  },
+  {
+    "word": "narrow down",
+    "meaning": "mempersempit pilihan",
+    "example": "I narrowed down my options to two companies",
+    "translation": "Saya mempersempit pilihan saya menjadi dua perusahaan",
+    "id": "1746d1a2-6c2e-4b8a-912f-aabc01107d62"
+  },
+  {
     "word": "come across",
     "meaning": "menemukan secara tidak sengaja",
     "example": "I came across this job posting on LinkedIn yesterday",
